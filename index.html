@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Entregador em uma Cidade Caótica</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    canvas { display: block; }
+
+    /* ---------- HUD (durante o jogo) ---------- */
+    #hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      color: #fff;
+      font-size: 18px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+      background: rgba(0,0,0,0.35);
+      padding: 10px 16px;
+      border-radius: 8px;
+      line-height: 1.6;
+      z-index: 5;
+      display: none;
+    }
+    #hud .linha { display: block; }
+    #avisoEvento {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      max-width: 320px;
+      color: #fff;
+      background: rgba(180, 30, 30, 0.85);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      display: none;
+      z-index: 5;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    }
+    #avisoClima {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      background: rgba(20, 50, 110, 0.8);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      display: none;
+      z-index: 5;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    }
+
+    /* ---------- Telas de overlay (início / fim) ---------- */
+    .tela {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10, 12, 20, 0.92);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+    }
+    .tela h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+    .tela p {
+      font-size: 18px;
+      max-width: 560px;
+      margin: 8px 0;
+      color: #d8d8e0;
+    }
+    .tela .stats {
+      font-size: 20px;
+      margin: 18px 0;
+      color: #ffd54a;
+    }
+    .botao {
+      margin-top: 20px;
+      padding: 14px 32px;
+      font-size: 20px;
+      font-weight: bold;
+      background: #2a8f4a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .botao:hover { background: #36b35d; transform: scale(1.04); }
+    .escondido { display: none !important; }
+    .controles {
+      margin-top: 24px;
+      font-size: 14px;
+      color: #9aa0b0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HUD do jogo -->
+  <div id="hud">
+    <span class="linha">⏱️ Tempo: <span id="tempoRestante">--</span>s</span>
+    <span class="linha">🏆 Pontos: <span id="pontos">0</span></span>
+    <span class="linha">📦 Entregas: <span id="entregas">0</span></span>
+    <span class="linha">🚲 Status: <span id="status">--</span></span>
+  </div>
+
+  <div id="avisoEvento"></div>
+  <div id="avisoClima"></div>
+
+  <!-- Tela inicial -->
+  <div id="telaInicio" class="tela">
+    <h1>🚲 Entregador em uma Cidade Caótica</h1>
+    <p>Pedale pela cidade, colete pacotes e entregue antes que o tempo acabe.
+       Fique atento: ruas bloqueiam, eventos atrapalham e o clima muda sem aviso.</p>
+    <div class="controles">
+      Use as <strong>setas do teclado</strong> ou <strong>WASD</strong> para mover a bicicleta.
+    </div>
+    <button class="botao" id="btnIniciar">Iniciar Expediente</button>
+  </div>
+
+  <!-- Tela de fim de jogo (serve tanto para vitória quanto derrota/fim de tempo) -->
+  <div id="telaFim" class="tela escondido">
+    <h1 id="tituloFim">Expediente Encerrado</h1>
+    <p id="mensagemFim"></p>
+    <div class="stats">
+      Entregas feitas: <span id="statEntregas">0</span><br>
+      Pontuação final: <span id="statPontos">0</span><br>
+      Recorde: <span id="statRecorde">0</span>
+    </div>
+    <button class="botao" id="btnReiniciar">Jogar Novamente</button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
