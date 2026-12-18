@@ -13,16 +13,10 @@ Jogo experimental de entregas em uma cidade, executado no navegador. O MVP reún
 
 - Cidade e deslocamento do personagem.
 - Bicicleta e entregas.
-- Tempo e eventos.
-- Clima e ruas bloqueadas.
-- NPCs e telas de jogo.
-
-## Tecnologias
-
-- HTML5
-- JavaScript
-- Canvas
+- Turnos de dois minutos e recorde da sessão.
 
 ## Como testar
 
-Abra `index.html` em um navegador ou utilize a demonstração publicada. O arquivo `LEIA-ME.md` contém observações importantes sobre o estado do MVP e possíveis ajustes necessários.
+Execute python -m http.server 8000 --bind 127.0.0.1 e abra http://127.0.0.1:8000. Use as setas para pedalar e virar. Pegue o pacote amarelo e leve até o destino verde. Ao fim do turno, clique em Jogar Novamente.
+
+Módulos recuperados da demonstração hospedada do projeto e adaptados à interface do repositório. Three.js r160 está em lib com licença MIT. Eventos, clima e NPCs ficam como ideias futuras.
